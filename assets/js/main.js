@@ -631,9 +631,11 @@
 
     function loader() {
         $(window).on('load', function() {
-            // Animate loader off screen
-            $(".preloader").addClass('loaded');                    
-            $(".preloader").delay(600).fadeOut();                       
+            const $preloader = $(".preloader");
+            $preloader.addClass('loaded hide');
+            setTimeout(function() {
+                $preloader.remove();
+            }, 320);
         });
     }
 
